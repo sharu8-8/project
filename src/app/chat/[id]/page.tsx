@@ -8,7 +8,7 @@ import { getChatById, getUserById, users } from "@/lib/data";
 import ChatHeader from "@/components/chat/chat-header";
 import MessageList from "@/components/chat/message-list";
 import MessageForm from "@/components/chat/message-form";
-import { filterProfanity } from "@/ai/flows/profanity-filtering";
+import { filterMessage } from "@/app/actions";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function ChatIdPage() {
@@ -65,8 +65,8 @@ export default function ChatIdPage() {
   const handleSendMessage = useCallback(async (text: string) => {
     if (!currentUser || !chat) return;
 
-    // Simulate calling the AI profanity filter
-    const { filteredText } = await filterProfanity({ text });
+    // Call the server action to filter the message
+    const { filteredText } = await filterMessage({ text });
 
     const newMessage: Message = {
       id: `msg-${Date.now()}`,
