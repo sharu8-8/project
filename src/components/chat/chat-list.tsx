@@ -37,13 +37,13 @@ export default function ChatList() {
         if (chat.isGroup) {
             avatar = (
                 <div className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full items-center justify-center bg-muted">
-                    <UserAvatar user={otherParticipants[0]} className="w-5 h-5 absolute top-1 left-1" />
-                    <UserAvatar user={otherParticipants[1]} className="w-5 h-5 absolute top-1 right-1" />
-                    <UserAvatar user={otherParticipants[2]} className="w-5 h-5 absolute bottom-1 left-1" />
-                    <UserAvatar user={otherParticipants[3]} className="w-5 h-5 absolute bottom-1 right-1" />
+                    {otherParticipants[0] && <UserAvatar user={otherParticipants[0]} className="w-5 h-5 absolute top-1 left-1" />}
+                    {otherParticipants[1] && <UserAvatar user={otherParticipants[1]} className="w-5 h-5 absolute top-1 right-1" />}
+                    {otherParticipants[2] && <UserAvatar user={otherParticipants[2]} className="w-5 h-5 absolute bottom-1 left-1" />}
+                    {otherParticipants[3] && <UserAvatar user={otherParticipants[3]} className="w-5 h-5 absolute bottom-1 right-1" />}
                 </div>
             );
-        } else {
+        } else if (otherParticipants[0]) {
             avatar = <UserAvatar user={otherParticipants[0]} className="w-10 h-10" />;
         }
         

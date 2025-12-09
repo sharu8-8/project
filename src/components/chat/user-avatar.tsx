@@ -3,11 +3,14 @@ import type { User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface UserAvatarProps {
-  user: User;
+  user?: User;
   className?: string;
 }
 
 export default function UserAvatar({ user, className }: UserAvatarProps) {
+  if (!user) {
+    return null;
+  }
   return (
     <div className={cn("relative", className)}>
       <Avatar className="w-full h-full">
